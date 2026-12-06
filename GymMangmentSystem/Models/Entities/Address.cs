@@ -1,5 +1,8 @@
-﻿namespace GymMangmentSystem.Models.Entities
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace GymMangmentSystem.Models.Entities
 {
+    [Owned]
     public class Address
     {
         public int BuldingNumber {  get; set; }
