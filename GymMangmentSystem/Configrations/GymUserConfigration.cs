@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.ComponentModel.DataAnnotations;
 
-public class GymUserConfigration : IEntityTypeConfiguration<GymUser>
+public class GymUserConfigration <T>: IEntityTypeConfiguration<T> where T : GymUser
 {
-    public void Configure(EntityTypeBuilder<GymUser> builder)
+    public void Configure(EntityTypeBuilder<T> builder)
     {
         builder.Property(x => x.Name).HasColumnType("VarChar").HasMaxLength(50);
         builder.Property(x => x.Phone).HasColumnType("VarChar").HasMaxLength(11);
