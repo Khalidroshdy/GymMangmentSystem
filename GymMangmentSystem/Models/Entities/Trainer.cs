@@ -6,6 +6,7 @@ namespace GymMangmentSystem.Models.Entities
     {
         public DateTime HireDate { get; set; }
         public Specialities Specialization { get; set; }
+        public ICollection<Session> Sessions { get; set; } = default;
 
     }
 }
