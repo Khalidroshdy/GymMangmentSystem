@@ -1,15 +1,20 @@
 ﻿namespace GymMangmentSystem.Models.Entities
 {
-    public class MemberShip:BaseClass
+    public class MemberShip : BaseClass
     {
-
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public Member member { get; set; } = default;
-        public int MemberID { get; set; } = default;
-        public Plan plan { get; set; }
-        public int PlanID { get; set; }
-        public string staus => StartDate > DateTime.Now ? "upcoming" : EndDate > DateTime.Now ? "Active" : "Expired";
-       
+
+        public int MemberId { get; set; }
+        public Member Member { get; set; } = default!;
+
+        public int PlanId { get; set; }
+        public Plan Plan { get; set; } = default!;
+
+        public string Status => StartDate > DateTime.Now
+            ? "Upcoming"
+            : EndDate > DateTime.Now
+                ? "Active"
+                : "Expired";
     }
 }

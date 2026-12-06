@@ -3,7 +3,7 @@
     public class Member:GymUser
     {
         public string ? Photo {  get; set; }
-       public ICollection<Member> MemberShipSubscreption { get; set; } = default;
+        public ICollection<MemberShip> MemberShipSubscriptions { get; set; } = new List<MemberShip>();
 
 
     }
