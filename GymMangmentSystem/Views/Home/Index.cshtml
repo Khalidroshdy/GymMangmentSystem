@@ -1,8 +1,33 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@* @{
+    string PageTitle = "Home Page";
+    int age = 26;
+    List<int> Numbers = [1, 2, 3, 4];
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!Doctype html>
+<html>
+<head>
+    <title>@PageTitle</title>
+</head>
+<body>
+    <h1>Welcome to Home Page</h1>
+    <p>Age: @age years</p>
+    <p>@(age + 1)</p>
+    @if (age >= 18)
+    {
+        <p>u are an adult</p>
+    }
+    else
+    {
+        <p>u are not an adult</p>
+    }
+    <ul>
+        @foreach (int n in Numbers)
+        {
+            <li>@n</li>
+        }
+    </ul>
+    @* <a href="/Home/Index"></a> *@
+    <a asp-controller="Home" asp-action="Delete" asp-route-id="5">Delete</a>
+</body>
+</html> *@
