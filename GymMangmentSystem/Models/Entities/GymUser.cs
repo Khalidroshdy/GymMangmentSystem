@@ -2,7 +2,7 @@
 
 namespace GymMangmentSystem.Models.Entities
 {
-    public class GymUser
+    public class GymUser:BaseClass
     {
         public string Name { get; set; } = default;
 
