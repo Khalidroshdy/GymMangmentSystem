@@ -7,11 +7,7 @@ namespace GymManagementSystemGroup03
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Server=KHALEDROSHDY\\SQLEXPRESS;Database=GymManagementGroup03;Trusted_Connection=True;TrustServerCertificate=True;");
-        }
-
+        public GymDbContext(DbContextOptions<GymDbContext> options ) : base(options) { }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

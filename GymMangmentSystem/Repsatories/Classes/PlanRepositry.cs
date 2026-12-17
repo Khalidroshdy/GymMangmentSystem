@@ -7,7 +7,12 @@ namespace GymMangmentSystem.Repsatories.Classes
 {
     public class PlanRepositry : IPlaneRepository
     {
-        private readonly GymDbContext _dbContext= new GymDbContext();
+        private readonly GymDbContext _dbContext;
+
+        public PlanRepositry(GymDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
 
         public async Task<IEnumerable<Plan>> GetAallAsync(CancellationToken ct = default)
         {
