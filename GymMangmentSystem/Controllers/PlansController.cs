@@ -1,14 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GymMangmentSystem.Repsatories.Classes;
+using GymMangmentSystem.Repsatories.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace GymManagementSystemGroup03.Controllers
 {
     public class PlansController : Controller
     {
-        private readonly GymDbContext _dbContext = new GymDbContext();
-
-        public async Task<IActionResult> Index()
+        private readonly IPlaneRepository _planeRepository = new PlanRepositry();
+        
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = await _dbContext.Plans.ToListAsync();
+            var plans = await _planeRepository.GetAallAsync(ct);
             return View(plans);
         }
     }

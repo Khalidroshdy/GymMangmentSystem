@@ -1,0 +1,13 @@
+﻿using GymMangmentSystem.Models.Entities;
+using GymMangmentSystem.Repsatories.Interfaces;
+
+namespace GymMangmentSystem.Repsatories.Classes
+{
+    public class FakeRepo : IPlaneRepository
+    {
+        public Task<IEnumerable<Plan>> GetAallAsync(CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

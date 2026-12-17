@@ -1,0 +1,17 @@
+﻿using GymManagementSystemGroup03;
+using GymMangmentSystem.Models.Entities;
+using GymMangmentSystem.Repsatories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace GymMangmentSystem.Repsatories.Classes
+{
+    public class PlanRepositry : IPlaneRepository
+    {
+        private readonly GymDbContext _dbContext= new GymDbContext();
+
+        public async Task<IEnumerable<Plan>> GetAallAsync(CancellationToken ct = default)
+        {
+            return await _dbContext.Plans.ToListAsync(ct);
+        }
+    }
+}
