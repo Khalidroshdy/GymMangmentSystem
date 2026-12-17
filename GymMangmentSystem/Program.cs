@@ -1,7 +1,20 @@
+using GymManagementSystemGroup03;
+using GymMangmentSystem.Repsatories.Classes;
+using GymMangmentSystem.Repsatories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IPlaneRepository , PlanRepositry>();
+builder.Services.AddDbContext<GymDbContext>
+    (
+    options =>
+    {
+        options.UseSqlServer(builder.Configuration.GetConnectionString("Default Connection"));
+    }
+    );
 
 var app = builder.Build();
 
