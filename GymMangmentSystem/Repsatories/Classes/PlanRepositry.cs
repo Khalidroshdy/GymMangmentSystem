@@ -18,5 +18,10 @@ namespace GymMangmentSystem.Repsatories.Classes
         {
             return await _dbContext.Plans.ToListAsync(ct);
         }
+
+        public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbContext.Plans.FindAsync([id], ct);
+        }
     }
 }

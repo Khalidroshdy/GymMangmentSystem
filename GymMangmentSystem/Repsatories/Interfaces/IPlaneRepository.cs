@@ -5,5 +5,7 @@ namespace GymMangmentSystem.Repsatories.Interfaces
     public interface IPlaneRepository
     {
         Task<IEnumerable<Plan>> GetAallAsync(CancellationToken ct = default);
+        
+        Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default);
     }
 }
