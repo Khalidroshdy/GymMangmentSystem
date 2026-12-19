@@ -14,5 +14,10 @@ namespace GymMangmentSystem.Repsatories.Classes
         {
             throw new NotImplementedException();
         }
+
+        public Task<int> UpdateAsync(CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
