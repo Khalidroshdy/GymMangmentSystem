@@ -1,0 +1,21 @@
+﻿using GymMangmentSystem.Services.Classes;
+using GymMangmentSystem.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GymMangmentSystem.Controllers
+{
+    public class MemberController : Controller
+    {
+        private readonly IMemberServices _memberservice;
+        public MemberController(IMemberServices memberservice) {
+            _memberservice= memberservice;
+
+        }
+        [HttpGet]
+        public async Task<IActionResult> Index(CancellationToken ct)
+        {
+            var members = await _memberservice.GetMembersAsync(ct);
+            return View(members);
+        }
+    }
+}

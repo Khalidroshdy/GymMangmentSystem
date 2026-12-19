@@ -1,6 +1,9 @@
 using GymManagementSystemGroup03;
 using GymMangmentSystem.Repsatories.Classes;
 using GymMangmentSystem.Repsatories.Interfaces;
+using GymMangmentSystem.Services.Classes;
+using GymMangmentSystem.Services.Implementations;
+using GymMangmentSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +11,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IPlaneRepository , PlanRepositry>();
+builder.Services.AddScoped<IPlaneServices,PlanServices>();
+builder.Services.AddScoped<IMemberRepository, MemberRepositry>();
+builder.Services.AddScoped<IMemberServices,MemberServices>();
 builder.Services.AddDbContext<GymDbContext>
+
+    
     (
     options =>
     {

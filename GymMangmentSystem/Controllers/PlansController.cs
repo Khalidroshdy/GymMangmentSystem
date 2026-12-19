@@ -1,6 +1,6 @@
-﻿using GymManagementSystemGroup03.ViewModels;
-using GymMangmentSystem.Services.Interfaces;
+﻿using GymMangmentSystem.Services.Interfaces;
 using GymMangmentSystem.viewmodels;
+using GymMangmentSystem.viewmodels.Plans;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymMangmentSystem.Controllers

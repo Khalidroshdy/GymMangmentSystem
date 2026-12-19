@@ -1,5 +1,5 @@
-﻿using GymManagementSystemGroup03.ViewModels;
-using GymMangmentSystem.viewmodels;
+﻿using GymMangmentSystem.viewmodels;
+using GymMangmentSystem.viewmodels.Plans;
 
 namespace GymMangmentSystem.Services.Interfaces
 

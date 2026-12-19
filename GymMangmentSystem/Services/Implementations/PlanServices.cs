@@ -1,7 +1,7 @@
-﻿using GymManagementSystemGroup03.ViewModels;
-using GymMangmentSystem.Repsatories.Interfaces;
+﻿using GymMangmentSystem.Repsatories.Interfaces;
 using GymMangmentSystem.Services.Interfaces;
 using GymMangmentSystem.viewmodels;
+using GymMangmentSystem.viewmodels.Plans;
 
 namespace GymMangmentSystem.Services.Implementations
 {
