@@ -4,12 +4,14 @@ namespace GymMangmentSystem.viewmodels
 {
     public class PlanViewmodel
     {
+        internal object PlanName;
+
         public int Id { get; set; }
         public string Name { get; set; } = default!;
         public string Description { get; set; } = default!;
         public int DurationDays { get; set; }
-        public int price { get; set; }
+        public Decimal Price { get; set; }
         public bool IsActive { get; set; }
-        public ICollection<MemberShip> PlanSubscriptions { get; set; } = new List<MemberShip>();
+        public object PLanName { get; internal set; }
     }
 }

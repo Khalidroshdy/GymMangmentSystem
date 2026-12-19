@@ -1,4 +1,4 @@
-﻿@model IEnumerable<GymMangmentSystem.Models.Entities.Plan>
+﻿@model IEnumerable<GymMangmentSystem.viewmodels.PlanViewmodel>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -122,7 +122,7 @@
                                         }
                                     </div>
                                 <!-- BACKEND: Price formatted with thousands separator (1,800 not 1800.00) -->
-                                <div class="plan-price">@Plan.price.ToString()<small>EGP</small></div>
+                                <div class="plan-price">@Plan.Price.ToString()<small>EGP</small></div>
                                 <!-- BACKEND: DurationDays -->
                                 <div class="plan-meta"><i class="bi bi-calendar-range"></i> 30 days</div>
                                 <!-- BACKEND: Description -->
