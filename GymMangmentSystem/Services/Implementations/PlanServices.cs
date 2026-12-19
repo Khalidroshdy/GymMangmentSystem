@@ -38,7 +38,7 @@ namespace GymMangmentSystem.Services.Implementations
                 return null;
 
             var hasCurrentMemberships = await _memberShipRepsitory
-                .AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now);
+                .AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now,cancellationToken);
             if (hasCurrentMemberships)
                 return null;
 
@@ -51,8 +51,30 @@ namespace GymMangmentSystem.Services.Implementations
             };
         }
 
+        public async Task<bool> ToggleActiveAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var plan = await _planeRepository.GetPlanByIdAsync(id, cancellationToken);
+            if (plan is null)
+                return false;
 
-        
+            if (plan.IsActive)
+            {
+                var hasCurrentMemberships = await _memberShipRepsitory
+                    .AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now);
+                if (hasCurrentMemberships)
+                    return false;
+            }
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdateAt = DateTime.Now;
+
+            return await _planeRepository.UpdateAsync(cancellationToken) > 0;
+        }
+
+        public Task<bool> ToogleActivationAsync(int Planid, CancellationToken cancellationToken = default)
+        {
+            throw new NotImplementedException();
+        }
 
         public async Task<bool> UpdatePlanAsync(int id, UpdatePlanViewModel model, CancellationToken cancellationToken = default)
         {

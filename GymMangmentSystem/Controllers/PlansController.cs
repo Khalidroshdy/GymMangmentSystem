@@ -46,5 +46,17 @@ namespace GymMangmentSystem.Controllers
             ModelState.AddModelError(string.Empty, "Plan failed to update");
             return View(updatePlan);
         }
+    
+    [HttpPost]
+        public async Task<IActionResult> ToogleActive([FromRoute] int id, CancellationToken cancellationToken)
+        {
+            var result = await _planServices.ToggleActiveAsync(id, cancellationToken);
+            if (result)
+                TempData["success message"] = "Plan status updated";
+            else
+                TempData["error message"] = "Plan status can't be changed";
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
