@@ -1,10 +1,10 @@
 ﻿using GymMangmentSystem.Models.Entities;
-using System.Linq.Expressions;
 
 namespace GymMangmentSystem.Repsatories.Interfaces
 {
-    public interface IMemberShipRepsitory
+    public interface IMemberRepository
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken cancellationToken = default);
+        Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default);
+        Task<Member?> GetMemberWithMembershipAsync(int id, CancellationToken ct = default);
     }
 }

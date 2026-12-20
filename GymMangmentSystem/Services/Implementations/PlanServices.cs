@@ -1,4 +1,5 @@
 ﻿using GymMangmentSystem.Repsatories.Interfaces;
+using GymMangmentSystem.Repsatories.Interfaces.GymMangmentSystem.Repsatories.Interfaces;
 using GymMangmentSystem.Services.Interfaces;
 using GymMangmentSystem.viewmodels;
 using GymMangmentSystem.viewmodels.Plans;
@@ -25,7 +26,7 @@ namespace GymMangmentSystem.Services.Implementations
                 Id = p.Id,
                 Name = p.Name,
                 Description = p.Description,
-                Price = p.Price,
+                Price = (int)p.Price,
                 DurationDays = p.DurationDays,
                 IsActive = p.IsActive
             }).ToList();
