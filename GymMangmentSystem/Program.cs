@@ -6,6 +6,7 @@ using GymMangmentSystem.Services.Implementations;
 using GymMangmentSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.

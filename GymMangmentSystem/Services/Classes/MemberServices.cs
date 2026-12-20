@@ -1,6 +1,9 @@
-﻿using GymMangmentSystem.Repsatories.Interfaces;
+﻿using GymMangmentSystem.Models.Entities;
+using GymMangmentSystem.Repsatories.Interfaces;
+using GymMangmentSystem.Repsatories.Interfaces;
 using GymMangmentSystem.Services.Interfaces;
 using GymMangmentSystem.viewmodels.Members;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace GymMangmentSystem.Services.Classes
 {
@@ -44,13 +47,39 @@ namespace GymMangmentSystem.Services.Classes
                 Address = $"{member.address.BuldingNumber}-{member.address.Country}-{member.address.City}",
                 PlanName = member.MemberShipSubscriptions.FirstOrDefault()?.Plan.Name ?? string.Empty,
 
-                MemberShipStatus = member.MemberShipSubscriptions.FirstOrDefault()?.Status.ToString() ?? string.Empty,
+                MembershipStatus = member.MemberShipSubscriptions.FirstOrDefault()?.Status.ToString() ?? string.Empty,
 
-                MemberShipStartDate = member.MemberShipSubscriptions.FirstOrDefault()?.StartDate.ToString() ?? string.Empty,
+                MembershipStartDate = member.MemberShipSubscriptions.FirstOrDefault()?.StartDate.ToString() ?? string.Empty,
 
-                MemberShipEndDate = member.MemberShipSubscriptions.FirstOrDefault()?.EndDate.ToString() ?? string.Empty
+                MembershipEndDate = member.MemberShipSubscriptions.FirstOrDefault()?.EndDate.ToString() ?? string.Empty
 
             };
+        }
+
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Today.AddYears(-16));
+            if (!isOldEnough)
+                return false;
+
+            var isPhoneExists = await _memberrepo.AnyAsync(m => m.Phone == model.Phone, ct);
+            if (isPhoneExists)
+                return false;
+
+            var isEmailExists = await _memberrepo.AnyAsync(m => m.Email == model.Email, ct);
+            if (isEmailExists)
+                return false;
+
+            var member = new Member
+            {
+                Name = model.Name,
+                Email = model.Email,
+                Phone = model.Phone,
+                Gender = model.Gender,
+                DateOfBirth = model.DateOfBirth.ToDateTime(TimeOnly.MinValue)
+            };
+
+            return await _memberrepo.AddAsync(member, ct) > 0;
         }
     }
 }
