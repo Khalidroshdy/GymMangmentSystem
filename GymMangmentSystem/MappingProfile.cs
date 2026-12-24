@@ -22,7 +22,7 @@ namespace GymMangmentSystem
                  .ForMember(dest => dest.Address, opt => opt.MapFrom(src =>
                      src.address == null
                          ? null
-                         : $"{src.address.BuldingNumber}-{src.address.Country}-{src.address.City}"))
+                         : $"$\"{{src.address.BuildingNumber}} {{src.address.Street}}, {{src.address.City}}\""))
                  .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src =>
                      src.MemberShipSubscriptions
                          .Select(ms => ms.Plan.Name)

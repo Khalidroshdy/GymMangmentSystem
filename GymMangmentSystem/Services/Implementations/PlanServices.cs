@@ -1,5 +1,5 @@
 ﻿using GymMangmentSystem.Repsatories.Interfaces;
-using GymMangmentSystem.Repsatories.Interfaces.GymMangmentSystem.Repsatories.Interfaces;
+using GymMangmentSystem.Repsatories.Interfaces;
 using GymMangmentSystem.Services.Interfaces;
 using GymMangmentSystem.viewmodels;
 using GymMangmentSystem.viewmodels.Plans;

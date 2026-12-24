@@ -7,6 +7,7 @@ using GymMangmentSystem.Services.Classes;
 using GymMangmentSystem.Services.Implementations;
 using GymMangmentSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using GymMangmentSystem.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,6 +33,7 @@ builder.Services.AddDbContext<GymDbContext>
         options.UseSqlServer(builder.Configuration.GetConnectionString("Default Connection"));
     }
     );
+builder.Services.AddScoped<ITrainerService, TrainerService>();
 
 var app = builder.Build();
 

@@ -1,7 +1,7 @@
 ﻿using GymManagementSystemGroup03;
 using GymMangmentSystem.Models.Entities;
 using GymMangmentSystem.Repsatories.Interfaces;
-using GymMangmentSystem.Repsatories.Interfaces.GymMangmentSystem.Repsatories.Interfaces;
+using GymMangmentSystem.Repsatories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
