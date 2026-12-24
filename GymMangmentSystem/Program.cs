@@ -1,4 +1,6 @@
+using AutoMapper;
 using GymManagementSystemGroup03;
+using GymMangmentSystem;
 using GymMangmentSystem.Repsatories.Classes;
 using GymMangmentSystem.Repsatories.Interfaces;
 using GymMangmentSystem.Services.Classes;
@@ -15,7 +17,13 @@ builder.Services.AddScoped<IPlaneRepository , PlanRepositry>();
 builder.Services.AddScoped<IPlaneServices,PlanServices>();
 builder.Services.AddScoped<IMemberRepository, MemberRepositry>();
 builder.Services.AddScoped<IMemberServices,MemberServices>();
+builder.Services.AddAutoMapper(mapper =>
+{
+    mapper.AddProfile(new MappingProfile());
+}
+);
 builder.Services.AddDbContext<GymDbContext>
+    
 
     
     (

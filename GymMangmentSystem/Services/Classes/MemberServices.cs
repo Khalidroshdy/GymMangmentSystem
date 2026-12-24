@@ -1,65 +1,61 @@
-﻿using GymMangmentSystem.Models.Entities;
-using GymMangmentSystem.Repsatories.Interfaces;
+﻿using AutoMapper;
+using GymMangmentSystem.Models.Entities;
 using GymMangmentSystem.Repsatories.Interfaces;
 using GymMangmentSystem.Services.Interfaces;
 using GymMangmentSystem.viewmodels.Members;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace GymMangmentSystem.Services.Classes
 {
     public class MemberServices : IMemberServices
     {
         private readonly IMemberRepository _memberrepo;
+        private readonly IMapper _mapper;
 
-        public MemberServices(IMemberRepository memberrepo)
+        public MemberServices(IMemberRepository memberrepo, IMapper mapper)
         {
             _memberrepo = memberrepo;
+            _mapper = mapper;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default)
         {
             var members = await _memberrepo.GetAllMembersAsync(ct);
-
-            return members.Select(x => new MemberViewModel
-            {
-                Id = x.Id,
-                Name = x.Name,
-                Email = x.Email,
-                Phone = x.Phone,
-                Gender = x.Gender.ToString()
-            }).ToList();
+            return _mapper.Map<IEnumerable<Member>, IEnumerable<MemberViewModel>>(members);
         }
 
-        public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default)
+        public async Task<MemberDetailsViewModel?> GetMemberDetail(int id, CancellationToken cancellationToken = default)
         {
-            var member = await _memberrepo.GetMemberWithMembershipAsync(id, ct);
+            var now = DateTime.Today;
+            var member = await _memberrepo.GetMemberWithCurrentOrUpcomingMembership(
+                id,
+                now,
+                cancellationToken);
+
             if (member is null)
-                return null;
-
-            return new MemberDetailsViewModel
             {
-                Id = member.Id,
-                Name = member.Name,
-                Email = member.Email,
-                Phone = member.Phone,
-                Gender = member.Gender.ToString(),
-                DateOfBirth = member.DateOfBirth.ToString(),
-                Address = $"{member.address.BuldingNumber}-{member.address.Country}-{member.address.City}",
-                PlanName = member.MemberShipSubscriptions.FirstOrDefault()?.Plan.Name ?? string.Empty,
+                return null;
+            }
 
-                MembershipStatus = member.MemberShipSubscriptions.FirstOrDefault()?.Status.ToString() ?? string.Empty,
+            var viewModel = _mapper.Map<MemberDetailsViewModel>(member);
 
-                MembershipStartDate = member.MemberShipSubscriptions.FirstOrDefault()?.StartDate.ToString() ?? string.Empty,
+            var subscription = member.MemberShipSubscriptions
+                .OrderByDescending(ms => ms.StartDate)
+                .FirstOrDefault();
 
-                MembershipEndDate = member.MemberShipSubscriptions.FirstOrDefault()?.EndDate.ToString() ?? string.Empty
+            if (subscription is not null)
+            {
+                viewModel.MembershipStatus = subscription.StartDate <= now
+                    ? "Active"
+                    : "UpComing";
+            }
 
-            };
+            return viewModel;
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
         {
-            var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Today.AddYears(-16));
-            if (!isOldEnough)
+            var cutoffDate = DateOnly.FromDateTime(DateTime.Today.AddYears(-16));
+            if (model.DateOfBirth > cutoffDate)
                 return false;
 
             var isPhoneExists = await _memberrepo.AnyAsync(m => m.Phone == model.Phone, ct);
@@ -81,5 +77,8 @@ namespace GymMangmentSystem.Services.Classes
 
             return await _memberrepo.AddAsync(member, ct) > 0;
         }
+
+        public Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default)
+            => GetMemberDetail(id, ct);
     }
 }

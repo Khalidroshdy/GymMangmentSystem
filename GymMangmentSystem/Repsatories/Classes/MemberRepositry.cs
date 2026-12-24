@@ -28,9 +28,26 @@ public class MemberRepositry : IMemberRepository
 
         return await _dbContext.Members
             .AsNoTracking()
+            .Include(m => m.address)
             .Include(m => m.MemberShipSubscriptions
                 .Where(ms => ms.EndDate > now)
                 .OrderBy(ms => ms.EndDate)
+                .Take(1))
+                .ThenInclude(ms => ms.Plan)
+            .FirstOrDefaultAsync(m => m.Id == id, ct);
+    }
+
+    public async Task<Member?> GetMemberWithCurrentOrUpcomingMembership(
+        int id,
+        DateTime referenceDate,
+        CancellationToken ct = default)
+    {
+        return await _dbContext.Members
+            .AsNoTracking()
+            .Include(m => m.address)
+            .Include(m => m.MemberShipSubscriptions
+                .Where(ms => ms.EndDate >= referenceDate)
+                .OrderBy(ms => ms.StartDate)
                 .Take(1))
                 .ThenInclude(ms => ms.Plan)
             .FirstOrDefaultAsync(m => m.Id == id, ct);
@@ -47,8 +64,8 @@ public class MemberRepositry : IMemberRepository
         return await _dbContext.SaveChangesAsync(ct);
     }
 
-    public Task<bool> CreateAsync(Member member, CancellationToken ct = default)
+    public async Task<bool> CreateAsync(Member member, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        return await AddAsync(member, ct) > 0;
     }
 }
